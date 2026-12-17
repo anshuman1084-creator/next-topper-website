@@ -146,14 +146,6 @@ function chooseBoard(value){
   document.getElementById("categoryPage").classList.remove("hidden");
 }
 
-function chooseCategory(value){
-  hidePages();
-  document.getElementById("resultTitle").textContent = value;
-  document.getElementById("resultDetails").textContent =
-    "Class " + selectedClass + " | " + selectedBoard + " | " + value;
-  document.getElementById("resultPage").classList.remove("hidden");
-}
-
 function goBack(page){
   hidePages();
   if(page === "class")
@@ -164,6 +156,60 @@ function goBack(page){
     document.getElementById("categoryPage").classList.remove("hidden");
 }
 </script>
+
+<!-- NEXT TOPPER NOTES STORE -->
+
+<div id="notesStore" style="display:none;padding:35px 6%;text-align:center;background:#f4f7fc;color:#14264b;">
+  <h2>📚 NEXT TOPPER NOTES STORE</h2>
+  <p id="storeInfo" style="margin:12px 0 25px;"></p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;max-width:700px;margin:auto;">
+
+    <div style="background:white;padding:22px;border-radius:12px;">
+      <h3>All Subjects Bundle</h3>
+      <h2>₹299</h2>
+      <p>Complete Subject Notes</p>
+      <button onclick="alert('Bundle product details will be added next!')" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Bundle</button>
+    </div>
+
+    <div style="background:white;padding:22px;border-radius:12px;">
+      <h3>Individual Subject</h3>
+      <h2>₹90</h2>
+      <p>Choose Your Subject</p>
+      <button onclick="showSubjects()" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Subjects</button>
+    </div>
+
+  </div>
+
+  <div id="subjectList" style="display:none;margin:25px auto;max-width:700px;">
+    <h3>Available Subjects</h3>
+    <p style="margin:12px;">Subject list will be updated according to available notes.</p>
+  </div>
+
+  <button onclick="backToCategories()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">← Back</button>
+</div>
+
+<script>
+function chooseCategory(value){
+  hidePages();
+  document.getElementById("notesStore").style.display="block";
+  document.getElementById("storeInfo").textContent =
+    "Class " + selectedClass + " | " + selectedBoard + " | " + value;
+  document.getElementById("subjectList").style.display="none";
+  document.getElementById("notesStore").scrollIntoView({behavior:"smooth"});
+}
+
+function showSubjects(){
+  document.getElementById("subjectList").style.display="block";
+}
+
+function backToCategories(){
+  document.getElementById("notesStore").style.display="none";
+  document.getElementById("categoryPage").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
 
 </body>
 </html>
