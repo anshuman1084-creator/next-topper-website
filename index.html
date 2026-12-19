@@ -213,22 +213,8 @@ function goBack(page){
   Revision और Exam Preparation
   </p>
 
-  <h3 style="margin-top:20px;">Sample Notes</h3>
-  <div style="margin:15px 0;">
-  <h4>CBSE Science – Sample Notes</h4>
-<a href="https://anshuman1084-creator.github.io/next-topper-website/Science_CBSE_Sample_1.pdf.png" target="_blank">View Full Image</a>
-    <a href="https://anshuman1084-creator.github.io/next-topper-website/Science_CBSE_Sample_1.pdf.png"
-download="Science_CBSE_Sample_1.png">⬇ Download Image</a>
-  <a href="Science_CBSE_Sample_2.pdf.png" target="_blank">View Sample 2</a><br>
-  <a href="Science_CBSE_Sample_3.pdf.png" target="_blank">View Sample 3</a>
-</div>
-
-<div style="margin:15px 0;">
-  <h4>UP Board Science – Sample Notes</h4>
-  <a href="Science_UP_Sample_1.pdf.png" target="_blank">View Sample 1</a><br>
-  <a href="Science_UP_Sample_2.pdf.png" target="_blank">View Sample 2</a><br>
-  <a href="Science_UP_Sample_3.pdf.png" target="_blank">View Sample 3</a>
-</div>
+  <h3>Sample Notes</h3>
+<div id="sampleArea"></div>
 
   <button onclick="alert('Purchase system will be added after payment integration.')" style="background:#12366e;color:white;padding:14px 25px;border:0;border-radius:8px;margin-top:15px;">Buy Now – ₹90</button>
 </div>
@@ -289,6 +275,26 @@ function openProduct(name,image,language){
   document.getElementById("productName").textContent = "Class 10 – " + name;
   document.getElementById("productBoard").textContent = selectedBoard;
   document.getElementById("productLanguage").textContent = "Language: " + language;
+
+  const sampleArea = document.getElementById("sampleArea");
+
+  if(name === "Science"){
+    const board = selectedBoard.toLowerCase().includes("cbse") ? "CBSE" : "UP";
+    const prefix = board === "CBSE" ? "Science_CBSE" : "Science_UP";
+
+    sampleArea.innerHTML = `
+      <h3>${board} Science – Sample Notes</h3>
+      ${[1,2,3].map(i => `
+        <div style="padding:12px;border:1px solid #ddd;border-radius:10px;margin:10px 0;">
+          <b>Sample ${i}</b><br>
+          <a href="https://anshuman1084-creator.github.io/next-topper-website/${prefix}_Sample_${i}.pdf.png" target="_blank">👁 View Preview</a><br>
+          <a href="https://anshuman1084-creator.github.io/next-topper-website/${prefix}_Sample_${i}.pdf.png" download>⬇ Download Image</a>
+        </div>
+      `).join("")}
+    `;
+  } else {
+    sampleArea.innerHTML = "<p>Sample Notes Coming Soon</p>";
+  }
 }
 
 function backToSubjects(){
