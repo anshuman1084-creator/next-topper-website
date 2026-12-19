@@ -186,6 +186,35 @@ function goBack(page){
     <p style="margin:12px;">Subject list will be updated according to available notes.</p>
   </div>
 
+<div id="productDetails" style="display:none;background:white;padding:20px;margin:25px auto;max-width:500px;border-radius:14px;text-align:center;box-shadow:0 3px 14px #00000012;">
+  <button onclick="backToSubjects()" style="background:#e4eaf5;padding:10px;border:0;border-radius:8px;">← Back to Subjects</button>
+
+  <img id="productCover" src="" alt="Subject Cover" style="width:100%;max-width:260px;margin:20px auto;border-radius:10px;">
+
+  <h2 id="productName"></h2>
+  <p id="productBoard"></p>
+  <p id="productLanguage" style="margin:12px;"></p>
+
+  <h2>₹90</h2>
+
+  <hr style="margin:20px 0;">
+
+  <h3>What's Included?</h3>
+  <p style="margin:12px;">Complete Subject Notes</p>
+  <p>Chapter-wise Study Material</p>
+  <p>Revision and Exam Preparation</p>
+
+  <hr style="margin:20px 0;">
+
+  <h3>Chapter List</h3>
+  <p style="margin:12px;">Complete chapter list will be added from the subject PDF.</p>
+
+  <h3 style="margin-top:20px;">Sample Notes</h3>
+  <p style="margin:10px;">Sample sheets and free sample PDF will be added here.</p>
+
+  <button onclick="alert('Purchase system will be added after payment integration.')" style="background:#12366e;color:white;padding:14px 25px;border:0;border-radius:8px;margin-top:15px;">Buy Now – ₹90</button>
+</div>
+
   <button onclick="backToCategories()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">← Back</button>
 </div>
 
@@ -198,6 +227,7 @@ function chooseCategory(value){
   document.getElementById("subjectList").style.display="none";
   document.getElementById("notesStore").scrollIntoView({behavior:"smooth"});
 }
+
 function showSubjects(){
   const subjects = [
     ["Science","01_Science_CBSE.png","06_Science_UP_Board.png"],
@@ -207,27 +237,47 @@ function showSubjects(){
     ["Hindi","05_Hindi_CBSE.png","10_Hindi_UP_Board.png"]
   ];
 
-  const board = selectedBoard;
-  const boardIsCBSE = board.toLowerCase().includes("cbse");
-
+  const isCBSE = selectedBoard.toLowerCase().includes("cbse");
   const list = document.getElementById("subjectList");
-  list.style.display = "block";
 
+  document.getElementById("productDetails").style.display = "none";
+  list.style.display = "block";
   list.innerHTML = "<h3>Class 10 Subjects</h3>";
 
   subjects.forEach(subject => {
-    const image = boardIsCBSE ? subject[1] : subject[2];
+    const image = isCBSE ? subject[1] : subject[2];
+
+    const language =
+      subject[0] === "Hindi" || subject[0] === "English"
+      ? subject[0]
+      : (isCBSE ? "English" : "Hindi");
 
     list.innerHTML += `
       <div style="background:white;padding:15px;margin:15px auto;border-radius:12px;max-width:320px;">
         <img src="${image}" alt="${subject[0]}" style="width:100%;border-radius:8px;">
         <h3>${subject[0]}</h3>
+        <p>Language: ${language}</p>
         <h2>₹90</h2>
-        <button onclick="alert('Product details will be added next!')" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;">View Notes</button>
-      </div>
-    `;
+        <button onclick="openProduct('${subject[0]}','${image}','${language}')" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;">View Notes</button>
+      </div>`;
   });
 }
+
+function openProduct(name,image,language){
+  document.getElementById("subjectList").style.display = "none";
+  document.getElementById("productDetails").style.display = "block";
+
+  document.getElementById("productCover").src = image;
+  document.getElementById("productName").textContent = "Class 10 – " + name;
+  document.getElementById("productBoard").textContent = selectedBoard;
+  document.getElementById("productLanguage").textContent = "Language: " + language;
+}
+
+function backToSubjects(){
+  document.getElementById("productDetails").style.display = "none";
+  document.getElementById("subjectList").style.display = "block";
+}
+
 
 function backToCategories(){
   document.getElementById("notesStore").style.display="none";
