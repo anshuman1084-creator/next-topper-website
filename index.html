@@ -28,6 +28,41 @@ h2{margin-bottom:22px}
 .note{color:#64748b;font-size:13px;margin-top:15px}
 footer{background:#0b1d42;color:white;text-align:center;padding:25px}
 #selection{min-height:280px}
+
+/* Subject Covers */
+.subject-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:16px;
+max-width:850px;
+margin:25px auto;
+}
+.subject-card{
+background:white;
+padding:12px;
+border-radius:13px;
+border:1px solid #e5eaf2;
+box-shadow:0 3px 14px #00000012;
+}
+.subject-card img{
+width:100%;
+aspect-ratio:3/4;
+object-fit:contain;
+border-radius:8px;
+background:#eef2f8;
+}
+.subject-card h3{
+font-size:15px;
+margin-top:12px;
+}
+.subject-card p{
+font-size:14px;
+margin-top:7px;
+color:#64748b;
+}
+@media(max-width:400px){
+.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
 </style>
 </head>
 
@@ -49,33 +84,28 @@ footer{background:#0b1d42;color:white;text-align:center;padding:25px}
 <div id="classPage">
 <h2>Choose Your Class</h2>
 <div class="cards">
-
 <div class="card">
 <h3>Class 10th</h3>
 <p>Complete Study Notes</p>
 <button onclick="chooseClass('10th')">Select Class</button>
 </div>
-
 <div class="card">
 <h3>Class 12th</h3>
 <p>Complete Study Notes</p>
 <button onclick="chooseClass('12th')">Select Class</button>
 </div>
-
 </div>
 </div>
 
 <div id="boardPage" class="hidden">
 <button class="back" onclick="goBack('class')">← Back</button>
 <h2 id="boardTitle">Choose Your Board</h2>
-
 <div class="cards">
 <div class="card">
 <h3>CBSE Board</h3>
 <p>CBSE Study Notes</p>
 <button onclick="chooseBoard('CBSE')">Select Board</button>
 </div>
-
 <div class="card">
 <h3>UP Board</h3>
 <p>UP Board Study Notes</p>
@@ -87,28 +117,24 @@ footer{background:#0b1d42;color:white;text-align:center;padding:25px}
 <div id="categoryPage" class="hidden">
 <button class="back" onclick="goBack('board')">← Back</button>
 <h2 id="categoryTitle">Choose Notes Category</h2>
-
 <div class="cards">
 <div class="card">
 <h3>All Subjects Notes</h3>
 <p>Complete Subjects Bundle</p>
 <button onclick="chooseCategory('All Subjects')">Explore Bundle</button>
 </div>
-
 <div class="card">
 <h3>Per Subject Notes</h3>
 <p>Select Individual Subject</p>
 <button onclick="chooseCategory('Per Subject')">Explore Subjects</button>
 </div>
 </div>
-
 <p class="note">केवल उपलब्ध Notes ही आगे दिखाए जाएँगे।</p>
 </div>
 
 <div id="resultPage" class="hidden">
 <button class="back" onclick="goBack('category')">← Back</button>
 <h2 id="resultTitle">Your Selection</h2>
-
 <div class="card">
 <h3 id="resultDetails"></h3>
 <p>Notes Store अगले Development Step में जोड़ा जाएगा।</p>
@@ -144,14 +170,14 @@ footer{background:#0b1d42;color:white;text-align:center;padding:25px}
 <h3>Individual Subject</h3>
 <h2>₹90</h2>
 <p>Choose Your Subject</p>
-<button onclick="document.getElementById('subjectList').style.display='block'" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Subjects</button>
+<button onclick="showSubjects()" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Subjects</button>
 </div>
 
 </div>
 
-<div id="subjectList" style="display:none;margin:25px auto;max-width:700px;">
+<div id="subjectList" style="display:none;margin:25px auto;max-width:850px;">
 <h3>Available Subjects</h3>
-<p style="margin:12px;">Subject list will be added in the next step.</p>
+<div id="subjectGrid" class="subject-grid"></div>
 </div>
 
 <button onclick="backToCategories()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">← Back</button>
@@ -162,6 +188,54 @@ footer{background:#0b1d42;color:white;text-align:center;padding:25px}
 
 let selectedClass = "";
 let selectedBoard = "";
+
+const subjectData = {
+
+"10th": {
+"CBSE": [
+["Science","01_Science_CBSE.png"],
+["Mathematics","02_Mathematics_CBSE.png"],
+["Social Science","03_Social_Science_CBSE.png"],
+["English","04_English_CBSE.png"],
+["Hindi","05_Hindi_CBSE.png"]
+],
+"UP Board": [
+["Science","06_Science_UP_Board.png"],
+["Mathematics","07_Mathematics_UP_Board.png"],
+["Social Science","08_Social_Science_UP_Board.png"],
+["English","09_English_UP_Board.png"],
+["Hindi","10_Hindi_UP_Board.png"]
+]
+},
+
+"12th": {
+"CBSE": [
+["Physics","11_Physics_CBSE.png"],
+["Chemistry","12_Chemistry_CBSE.png"],
+["Mathematics","13_Mathematics_CBSE.png"],
+["Biology","14_Biology_CBSE.png"],
+["English","15_English_CBSE.png"],
+["Hindi","16_Hindi_CBSE.png"],
+["Physical Education","17_Physical_Education_CBSE.png"],
+["Business Studies","18_Business_Studies_CBSE.png"],
+["Accountancy","19_Accountancy_CBSE.png"],
+["Economics","20_Economics_CBSE.png"]
+],
+"UP Board": [
+["Physics","21_Physics_UP_Board.png"],
+["Chemistry","22_Chemistry_UP_Board.png"],
+["Mathematics","23_Mathematics_UP_Board.png"],
+["Biology","24_Biology_UP_Board.png"],
+["English","25_English_UP_Board.png"],
+["Hindi","26_Hindi_UP_Board.png"],
+["Physical Education","27_Physical_Education_UP_Board.png"],
+["Business Studies","28_Business_Studies_UP_Board.png"],
+["Accountancy","29_Accountancy_UP_Board.png"],
+["Economics","30_Economics_UP_Board.png"]
+]
+}
+
+};
 
 function hidePages(){
 document.getElementById("classPage").classList.add("hidden");
@@ -178,48 +252,75 @@ document.getElementById("selection").scrollIntoView({behavior:"smooth"});
 }
 
 function chooseClass(value){
-selectedClass = value;
+selectedClass=value;
 hidePages();
-
-document.getElementById("boardTitle").textContent =
-"Choose Board – Class " + value;
-
+document.getElementById("boardTitle").textContent="Choose Board – Class "+value;
 document.getElementById("boardPage").classList.remove("hidden");
 }
 
 function chooseBoard(value){
-selectedBoard = value;
+selectedBoard=value;
 hidePages();
-
-document.getElementById("categoryTitle").textContent =
-selectedClass + " | " + selectedBoard;
-
+document.getElementById("categoryTitle").textContent=selectedClass+" | "+selectedBoard;
 document.getElementById("categoryPage").classList.remove("hidden");
 }
 
 function chooseCategory(value){
 hidePages();
-
 document.getElementById("notesStore").style.display="block";
-
-document.getElementById("storeInfo").textContent =
-"Class " + selectedClass + " | " + selectedBoard + " | " + value;
-
+document.getElementById("storeInfo").textContent="Class "+selectedClass+" | "+selectedBoard+" | "+value;
 document.getElementById("subjectList").style.display="none";
-
 document.getElementById("notesStore").scrollIntoView({behavior:"smooth"});
+}
+
+function showSubjects(){
+
+const subjects=subjectData[selectedClass]?.[selectedBoard] || [];
+const grid=document.getElementById("subjectGrid");
+
+grid.innerHTML="";
+
+subjects.forEach(function(subject){
+
+const card=document.createElement("div");
+card.className="subject-card";
+
+const img=document.createElement("img");
+img.src=subject[1];
+img.alt=subject[0]+" Notes Cover";
+img.onerror=function(){
+this.alt="Cover image not found: "+subject[1];
+this.style.display="none";
+};
+
+const title=document.createElement("h3");
+title.textContent=subject[0];
+
+const price=document.createElement("p");
+price.textContent="₹90";
+
+card.appendChild(img);
+card.appendChild(title);
+card.appendChild(price);
+
+grid.appendChild(card);
+
+});
+
+document.getElementById("subjectList").style.display="block";
+document.getElementById("subjectList").scrollIntoView({behavior:"smooth"});
 }
 
 function goBack(page){
 hidePages();
 
-if(page === "class")
+if(page==="class")
 document.getElementById("classPage").classList.remove("hidden");
 
-if(page === "board")
+if(page==="board")
 document.getElementById("boardPage").classList.remove("hidden");
 
-if(page === "category")
+if(page==="category")
 document.getElementById("categoryPage").classList.remove("hidden");
 }
 
@@ -234,4 +335,3 @@ document.getElementById("subjectList").style.display="none";
 </body>
 </html>
 
-  
