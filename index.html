@@ -230,27 +230,8 @@ color:#64748b;
     <h3>📄 Some Sample PDFs</h3>
 
     
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px;">
-
-  <div style="background:#f0f3f9;padding:12px;border-radius:10px;">
-    <h4>Sample 1</h4>
-    <img src="Sample_Class10_CBSE_1.pdf.png"
-         style="width:100%;border-radius:8px;">
-  </div>
-
-  <div style="background:#f0f3f9;padding:12px;border-radius:10px;">
-    <h4>Sample 2</h4>
-    <img src="Sample_Class10_CBSE_2.pdf.png"
-         style="width:100%;border-radius:8px;">
-  </div>
-
-  <div style="background:#f0f3f9;padding:12px;border-radius:10px;">
-    <h4>Sample 3</h4>
-    <img src="Sample_Class10_CBSE_3.pdf.png"
-         style="width:100%;border-radius:8px;">
-  </div>
-
+<div id="samplePreviewGrid"
+style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px;">
 </div>
 
 
@@ -387,11 +368,72 @@ function showBundle(){
   document.getElementById("bundleDescription").textContent =
     "Complete Notes for Class "+selectedClass+" "+selectedBoard;
 
+  showSampleImages();
   document.getElementById("bundleThumbnail").src =
     thumbnailFiles[selectedClass][selectedBoard];
 
   document.getElementById("bundleDetails").scrollIntoView({
     behavior:"smooth"
+  });
+}
+
+  
+function showSampleImages(){
+
+  const sampleFiles = {
+    "10th": {
+      "CBSE": [
+        "Sample_Class10_CBSE_1.pdf.png",
+        "Sample_Class10_CBSE_2.pdf.png",
+        "Sample_Class10_CBSE_3.pdf.png"
+      ],
+      "UP Board": [
+        "Sample_Class10_UP_1.pdf.png",
+        "Sample_Class10_UP_2.pdf.png",
+        "Sample_Class10_UP_3.pdf.png"
+      ]
+    },
+    "12th": {
+      "CBSE": [
+        "Sample_Class12_CBSE_1.pdf.png",
+        "Sample_Class12_CBSE_2.pdf.png",
+        "Sample_Class12_CBSE_3.pdf.png"
+      ],
+      "UP Board": [
+        "Sample_Class12_UP_1.pdf.png",
+        "Sample_Class12_UP_2.pdf.png",
+        "Sample_Class12_UP_3.pdf.png"
+      ]
+    }
+  };
+
+  const grid = document.getElementById("samplePreviewGrid");
+  grid.innerHTML = "";
+
+  const files = sampleFiles[selectedClass][selectedBoard];
+
+  files.forEach(function(file, index){
+
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:#f0f3f9;padding:12px;border-radius:10px;";
+
+    const heading = document.createElement("h4");
+    heading.textContent = "Sample " + (index + 1);
+
+    const img = document.createElement("img");
+    img.src = file;
+    img.alt = "Sample " + (index + 1);
+    img.style.cssText = "width:100%;border-radius:8px;margin-top:10px;";
+
+    img.onerror = function(){
+      this.alt = "Image not found: " + file;
+    };
+
+    card.appendChild(heading);
+    card.appendChild(img);
+    grid.appendChild(card);
+
   });
 }
 
