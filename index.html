@@ -150,6 +150,7 @@ color:#64748b;
 <p>© 2026 NEXT TOPPER</p>
 </footer>
 
+
 <!-- NOTES STORE -->
 
 <div id="notesStore" style="display:none;padding:35px 6%;text-align:center;background:#f4f7fc;color:#14264b;">
@@ -157,32 +158,90 @@ color:#64748b;
 <h2>📚 NEXT TOPPER NOTES STORE</h2>
 <p id="storeInfo" style="margin:12px 0 25px;"></p>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;max-width:700px;margin:auto;">
+<!-- CATEGORY OPTIONS -->
 
-<div style="background:white;padding:22px;border-radius:12px;">
-<h3>All Subjects Bundle</h3>
-<h2>₹299</h2>
-<p>Complete Subject Notes</p>
-<button onclick="alert('Bundle product details will be added next!')" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Bundle</button>
+<div id="categoryOptions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;max-width:700px;margin:auto;">
+
+  <div style="background:white;padding:22px;border-radius:12px;">
+    <h3>All Subjects Bundle</h3>
+    <h2>₹299</h2>
+    <p>Complete Subject Notes</p>
+    <button onclick="showBundle()" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Bundle</button>
+  </div>
+
+  <div style="background:white;padding:22px;border-radius:12px;">
+    <h3>Individual Subject</h3>
+    <h2>₹90</h2>
+    <p>Choose Your Subject</p>
+    <button onclick="showSubjects()" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Subjects</button>
+  </div>
+
 </div>
 
-<div style="background:white;padding:22px;border-radius:12px;">
-<h3>Individual Subject</h3>
-<h2>₹90</h2>
-<p>Choose Your Subject</p>
-<button onclick="showSubjects()" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Subjects</button>
-</div>
+<!-- BUNDLE PRODUCT DETAILS -->
+
+<div id="bundleDetails" style="display:none;max-width:650px;margin:25px auto;background:white;padding:22px;border-radius:15px;">
+
+  <h2 id="bundleTitle">All Subjects Notes Bundle</h2>
+
+  <div style="max-width:230px;margin:20px auto;border:2px solid #dce4f1;border-radius:12px;overflow:hidden;">
+    <div style="background:#12366e;color:white;padding:45px 10px;">
+      <div style="font-size:55px;">📄</div>
+      <h3>NEXT TOPPER</h3>
+      <p>COMPLETE NOTES BUNDLE</p>
+    </div>
+    <div style="background:#26364f;color:white;padding:12px;font-weight:bold;">
+      🔒 LOCKED
+    </div>
+  </div>
+
+  <h2 style="color:#12366e;">₹299</h2>
+
+  <button onclick="startPurchase()" style="padding:14px 35px;background:#12366e;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;">
+    BUY NOW
+  </button>
+
+  <div style="text-align:left;margin-top:30px;">
+    <h3>📚 Product Details</h3>
+    <p id="bundleDescription">Complete Subject Notes</p>
+    <ul>
+      <li>Subject-wise Notes</li>
+      <li>Chapter-wise Study Material</li>
+      <li>Revision Material</li>
+    </ul>
+
+    <h3>📄 Some Sample PDFs</h3>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+      <div style="background:#f0f3f9;padding:20px 5px;text-align:center;border-radius:8px;">
+        📄<p>Sample 1</p>
+      </div>
+      <div style="background:#f0f3f9;padding:20px 5px;text-align:center;border-radius:8px;">
+        📄<p>Sample 2</p>
+      </div>
+      <div style="background:#f0f3f9;padding:20px 5px;text-align:center;border-radius:8px;">
+        📄<p>Sample 3</p>
+      </div>
+    </div>
+  </div>
+
+  <button onclick="backToStoreOptions()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">
+    ← Back
+  </button>
 
 </div>
 
 <div id="subjectList" style="display:none;margin:25px auto;max-width:850px;">
-<h3>Available Subjects</h3>
-<div id="subjectGrid" class="subject-grid"></div>
+  <h3>Available Subjects</h3>
+  <div id="subjectGrid" class="subject-grid"></div>
 </div>
 
-<button onclick="backToCategories()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">← Back</button>
+<button onclick="backToCategories()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">
+  ← Back to Categories
+</button>
 
 </div>
+
 
 <script>
 
@@ -273,6 +332,36 @@ function chooseCategory(value){
   document.getElementById("notesStore").scrollIntoView({behavior:"smooth"});
 }
 
+
+function showBundle(){
+
+  document.getElementById("categoryOptions").style.display="none";
+  document.getElementById("subjectList").style.display="none";
+  document.getElementById("bundleDetails").style.display="block";
+
+  document.getElementById("bundleTitle").textContent =
+    "Class "+selectedClass+" "+selectedBoard+" All Subjects Bundle";
+
+  document.getElementById("bundleDescription").textContent =
+    "Complete Notes for Class "+selectedClass+" "+selectedBoard;
+
+  document.getElementById("bundleDetails").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function backToStoreOptions(){
+
+  document.getElementById("bundleDetails").style.display="none";
+  document.getElementById("categoryOptions").style.display="grid";
+
+}
+
+function startPurchase(){
+
+  alert("Mobile OTP Login and Payment Gateway will be connected in the next step.");
+
+}
 
 
 function showSubjects(){
