@@ -183,6 +183,14 @@ color:#64748b;
 <div id="bundleDetails" style="display:none;max-width:650px;margin:25px auto;background:white;padding:22px;border-radius:15px;">
 
   <h2 id="bundleTitle">All Subjects Notes Bundle</h2>
+  
+<img
+  id="bundleThumbnail"
+  src=""
+  alt="NEXT TOPPER Bundle"
+  style="width:100%;max-width:320px;border-radius:12px;margin:15px auto;display:block;"
+>
+
 
   <div style="max-width:230px;margin:20px auto;border:2px solid #dce4f1;border-radius:12px;overflow:hidden;">
     <div style="background:#12366e;color:white;padding:45px 10px;">
@@ -333,7 +341,19 @@ function chooseCategory(value){
 }
 
 
+
 function showBundle(){
+
+  const thumbnailFiles = {
+    "10th": {
+      "CBSE": "Bundle_Class10_CBSE.png",
+      "UP Board": "Bundle_Class10_UP.png"
+    },
+    "12th": {
+      "CBSE": "Bundle_Class12_CBSE.png",
+      "UP Board": "Bundle_Class12_UP.png"
+    }
+  };
 
   document.getElementById("categoryOptions").style.display="none";
   document.getElementById("subjectList").style.display="none";
@@ -345,10 +365,14 @@ function showBundle(){
   document.getElementById("bundleDescription").textContent =
     "Complete Notes for Class "+selectedClass+" "+selectedBoard;
 
+  document.getElementById("bundleThumbnail").src =
+    thumbnailFiles[selectedClass][selectedBoard];
+
   document.getElementById("bundleDetails").scrollIntoView({
     behavior:"smooth"
   });
 }
+
 
 function backToStoreOptions(){
 
