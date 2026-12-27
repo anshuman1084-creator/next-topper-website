@@ -335,13 +335,34 @@ document.getElementById("categoryTitle").textContent=selectedClass+" | "+selecte
 document.getElementById("categoryPage").classList.remove("hidden");
 }
 
+
 function chooseCategory(value){
+
   hidePages();
+
   document.getElementById("notesStore").style.display="block";
-  document.getElementById("storeInfo").textContent="Class "+selectedClass+" | "+selectedBoard+" | "+value;
+
+  document.getElementById("storeInfo").textContent =
+    "Class "+selectedClass+" | "+selectedBoard+" | "+value;
+
+  document.getElementById("categoryOptions").style.display="none";
+  document.getElementById("bundleDetails").style.display="none";
   document.getElementById("subjectList").style.display="none";
-  document.getElementById("notesStore").scrollIntoView({behavior:"smooth"});
+
+  if(value === "All Subjects"){
+    document.getElementById("categoryOptions").style.display="grid";
+  }
+
+  if(value === "Per Subject"){
+    showSubjects();
+  }
+
+  document.getElementById("notesStore").scrollIntoView({
+    behavior:"smooth"
+  });
+
 }
+
 
 
 
