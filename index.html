@@ -265,13 +265,26 @@ document.getElementById("categoryTitle").textContent=selectedClass+" | "+selecte
 document.getElementById("categoryPage").classList.remove("hidden");
 }
 
+
 function chooseCategory(value){
-hidePages();
-document.getElementById("notesStore").style.display="block";
-document.getElementById("storeInfo").textContent="Class "+selectedClass+" | "+selectedBoard+" | "+value;
-document.getElementById("subjectList").style.display="none";
-document.getElementById("notesStore").scrollIntoView({behavior:"smooth"});
+
+  // Class 10 CBSE All Subjects PDF
+  if(
+    String(value).toLowerCase().includes("all") &&
+    String(selectedClass).includes("10") &&
+    String(selectedBoard).toLowerCase().includes("cbse")
+  ){
+    window.location.href = "https://drive.google.com/file/d/1r8-b_kT2Z71sEI93JduTjwnKkOzdj2GH/view";
+    return;
+  }
+
+  hidePages();
+  document.getElementById("notesStore").style.display="block";
+  document.getElementById("storeInfo").textContent="Class "+selectedClass+" | "+selectedBoard+" | "+value;
+  document.getElementById("subjectList").style.display="none";
+  document.getElementById("notesStore").scrollIntoView({behavior:"smooth"});
 }
+
 
 function showSubjects(){
 
