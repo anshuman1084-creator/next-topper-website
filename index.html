@@ -583,6 +583,7 @@ document.getElementById("subjectList").style.display="block";
 document.getElementById("subjectList").scrollIntoView({behavior:"smooth"});
 }
 
+
 function showSubjectDetails(subject){
 
 selectedSubject=subject;
@@ -601,11 +602,11 @@ document.getElementById("subjectDescription").textContent =
 "Class "+selectedClass+" "+selectedBoard+" "+subject[0]+" Complete Study Notes. Chapter-wise notes, important questions and revision material.";
 
 const sampleFiles = {
-"Science":"Sample_Class10_CBSE_Science.pdf",
-"Mathematics":"Sample_Class10_CBSE_Mathematics.pdf",
-"Social Science":"Sample_Class10_CBSE_Social_Science.pdf",
-"English":"Sample_Class10_CBSE_English.pdf",
-"Hindi":"Sample_Class10_CBSE_Hindi.pdf"
+"Science":"Sample_Class10_CBSE_Science.pdf.png",
+"Mathematics":"Sample_Class10_CBSE_Mathematics.pdf.png",
+"Social Science":"Sample_Class10_CBSE_Social_Science.pdf.png",
+"English":"Sample_Class10_CBSE_English.pdf.png",
+"Hindi":"Sample_Class10_CBSE_Hindi.pdf.png"
 };
 
 const preview = document.getElementById("subjectSamplePreview");
@@ -615,22 +616,23 @@ if(selectedClass==="10th" && selectedBoard==="CBSE" && sampleFiles[subject[0]]){
 const file = sampleFiles[subject[0]];
 
 preview.innerHTML = `
-  <h4 style="margin-bottom:12px;">${subject[0]} Sample PDF</h4>
-  <iframe
+  <h4 style="margin-bottom:12px;">${subject[0]} Sample Page</h4>
+
+  <img
     src="${file}"
-    style="width:100%;height:500px;border:1px solid #dce4f1;border-radius:8px;background:white;"
-    title="${subject[0]} Sample PDF">
-  </iframe>
+    alt="${subject[0]} Sample Page"
+    style="width:100%;height:auto;border:1px solid #dce4f1;border-radius:8px;background:white;">
+
   <p style="margin-top:12px;">
     <a href="${file}" target="_blank" style="color:#12366e;font-weight:bold;">
-      Open Sample PDF
+      Open Sample Image
     </a>
   </p>
 `;
 
 }else{
 
-preview.innerHTML = "<p>Sample PDF will be added soon.</p>";
+preview.innerHTML = "<p>Sample image will be added soon.</p>";
 
 }
 
@@ -641,6 +643,7 @@ behavior:"smooth"
 });
 
 }
+
 
 function backToSubjects(){
 
