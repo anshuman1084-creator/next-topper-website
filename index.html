@@ -43,7 +43,10 @@ padding:12px;
 border-radius:13px;
 border:1px solid #e5eaf2;
 box-shadow:0 3px 14px #00000012;
+cursor:pointer;
+transition:transform .2s;
 }
+.subject-card:hover{transform:translateY(-3px)}
 .subject-card img{
 width:100%;
 aspect-ratio:3/4;
@@ -58,6 +61,50 @@ margin-top:12px;
 .subject-card p{
 font-size:14px;
 margin-top:7px;
+color:#64748b;
+}
+.subject-detail-card{
+max-width:650px;
+margin:25px auto;
+background:white;
+padding:22px;
+border-radius:15px;
+box-shadow:0 3px 14px #00000012;
+}
+.subject-detail-image{
+position:relative;
+max-width:320px;
+margin:20px auto;
+}
+.subject-detail-image img{
+width:100%;
+display:block;
+border-radius:12px;
+border:2px solid #dce4f1;
+}
+.locked-label{
+position:absolute;
+top:12px;
+right:12px;
+background:#26364f;
+color:white;
+padding:9px 14px;
+border-radius:7px;
+font-weight:bold;
+font-size:13px;
+box-shadow:0 2px 8px #0004;
+}
+.subject-description{
+text-align:left;
+margin-top:25px;
+line-height:1.8;
+}
+.sample-placeholder{
+background:#f0f3f9;
+padding:22px;
+border-radius:10px;
+margin-top:12px;
+text-align:center;
 color:#64748b;
 }
 @media(max-width:400px){
@@ -150,7 +197,6 @@ color:#64748b;
 <p>© 2026 NEXT TOPPER</p>
 </footer>
 
-
 <!-- NOTES STORE -->
 
 <div id="notesStore" style="display:none;padding:35px 6%;text-align:center;background:#f4f7fc;color:#14264b;">
@@ -183,34 +229,19 @@ color:#64748b;
 <div id="bundleDetails" style="display:none;max-width:650px;margin:25px auto;background:white;padding:22px;border-radius:15px;">
 
   <h2 id="bundleTitle">All Subjects Notes Bundle</h2>
-  
 
-<div style="position:relative;max-width:320px;margin:20px auto;">
-  <img
-    id="bundleThumbnail"
-    src=""
-    alt="NEXT TOPPER Locked Notes Bundle"
-    style="width:100%;display:block;border-radius:12px;border:2px solid #dce4f1;"
-  >
+  <div style="position:relative;max-width:320px;margin:20px auto;">
+    <img
+      id="bundleThumbnail"
+      src=""
+      alt="NEXT TOPPER Locked Notes Bundle"
+      style="width:100%;display:block;border-radius:12px;border:2px solid #dce4f1;"
+    >
 
-  <div style="
-    position:absolute;
-    top:12px;
-    right:12px;
-    background:#26364f;
-    color:white;
-    padding:9px 14px;
-    border-radius:7px;
-    font-weight:bold;
-    font-size:13px;
-    box-shadow:0 2px 8px #0004;
-  ">
-    🔒 LOCKED
+    <div style="position:absolute;top:12px;right:12px;background:#26364f;color:white;padding:9px 14px;border-radius:7px;font-weight:bold;font-size:13px;box-shadow:0 2px 8px #0004;">
+      🔒 LOCKED
+    </div>
   </div>
-</div>
-
-
-
 
   <h2 style="color:#12366e;">₹299</h2>
 
@@ -228,29 +259,62 @@ color:#64748b;
     </ul>
 
     <h3>📄 Some Sample PDFs</h3>
-
-    
-<div id="samplePreviewGrid"
-style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px;">
-</div>
-
+    <div id="samplePreviewGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px;"></div>
+  </div>
 
   <button onclick="backToStoreOptions()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">
     ← Back
   </button>
 
 </div>
-</div>
+
+<!-- SUBJECT LIST -->
 
 <div id="subjectList" style="display:none;margin:25px auto;max-width:850px;">
   <h3>Available Subjects</h3>
   <div id="subjectGrid" class="subject-grid"></div>
 </div>
 
+<!-- INDIVIDUAL SUBJECT DETAILS -->
 
+<div id="subjectDetails" style="display:none;">
+  <div class="subject-detail-card">
 
-  <h3>Available Subjects</h3>
-  <div id="subjectGrid" class="subject-grid"></div>
+    <button class="back" onclick="backToSubjects()">← Back to Subjects</button>
+
+    <h2 id="subjectDetailTitle">Subject Notes</h2>
+
+    <div class="subject-detail-image">
+      <img id="subjectDetailImage" src="" alt="Subject Notes Cover">
+      <div class="locked-label">🔒 LOCKED</div>
+    </div>
+
+    <h2 style="color:#12366e;">₹90</h2>
+
+    <button onclick="startPurchase()" style="padding:14px 35px;background:#12366e;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;">
+      BUY NOW
+    </button>
+
+    <div class="subject-description">
+      <h3>📚 Product Details</h3>
+      <p id="subjectDescription" style="margin:12px 0;">
+        Complete subject-wise study notes.
+      </p>
+      <ul style="padding-left:22px;">
+        <li>Chapter-wise Study Notes</li>
+        <li>Important Questions and Answers</li>
+        <li>Quick Revision Material</li>
+        <li>Exam Preparation Support</li>
+      </ul>
+
+      <h3 style="margin-top:25px;">📄 Sample PDF Preview</h3>
+      <div class="sample-placeholder">
+        <p>Sample Preview will be uploaded soon.</p>
+        <p style="margin-top:8px;">यहाँ इस Subject का Sample PDF दिखेगा।</p>
+      </div>
+    </div>
+
+  </div>
 </div>
 
 <button onclick="backToCategories()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">
@@ -259,11 +323,11 @@ style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap
 
 </div>
 
-
 <script>
 
 let selectedClass = "";
 let selectedBoard = "";
+let selectedSubject = null;
 
 const subjectData = {
 
@@ -341,7 +405,6 @@ document.getElementById("categoryTitle").textContent=selectedClass+" | "+selecte
 document.getElementById("categoryPage").classList.remove("hidden");
 }
 
-
 function chooseCategory(value){
 
   hidePages();
@@ -354,6 +417,7 @@ function chooseCategory(value){
   document.getElementById("categoryOptions").style.display="none";
   document.getElementById("bundleDetails").style.display="none";
   document.getElementById("subjectList").style.display="none";
+  document.getElementById("subjectDetails").style.display="none";
 
   if(value === "All Subjects"){
     document.getElementById("categoryOptions").style.display="grid";
@@ -366,11 +430,7 @@ function chooseCategory(value){
   document.getElementById("notesStore").scrollIntoView({
     behavior:"smooth"
   });
-
 }
-
-
-
 
 function showBundle(){
 
@@ -387,6 +447,7 @@ function showBundle(){
 
   document.getElementById("categoryOptions").style.display="none";
   document.getElementById("subjectList").style.display="none";
+  document.getElementById("subjectDetails").style.display="none";
   document.getElementById("bundleDetails").style.display="block";
 
   document.getElementById("bundleTitle").textContent =
@@ -396,6 +457,7 @@ function showBundle(){
     "Complete Notes for Class "+selectedClass+" "+selectedBoard;
 
   showSampleImages();
+
   document.getElementById("bundleThumbnail").src =
     thumbnailFiles[selectedClass][selectedBoard];
 
@@ -404,7 +466,6 @@ function showBundle(){
   });
 }
 
-  
 function showSampleImages(){
 
   const sampleFiles = {
@@ -464,7 +525,6 @@ function showSampleImages(){
   });
 }
 
-
 function backToStoreOptions(){
 
   document.getElementById("bundleDetails").style.display="none";
@@ -478,11 +538,14 @@ function startPurchase(){
 
 }
 
-
 function showSubjects(){
 
 const subjects=subjectData[selectedClass]?.[selectedBoard] || [];
 const grid=document.getElementById("subjectGrid");
+
+document.getElementById("categoryOptions").style.display="none";
+document.getElementById("bundleDetails").style.display="none";
+document.getElementById("subjectDetails").style.display="none";
 
 grid.innerHTML="";
 
@@ -509,12 +572,51 @@ card.appendChild(img);
 card.appendChild(title);
 card.appendChild(price);
 
+card.onclick=function(){
+showSubjectDetails(subject);
+};
+
 grid.appendChild(card);
 
 });
 
 document.getElementById("subjectList").style.display="block";
 document.getElementById("subjectList").scrollIntoView({behavior:"smooth"});
+}
+
+function showSubjectDetails(subject){
+
+selectedSubject=subject;
+
+document.getElementById("subjectList").style.display="none";
+document.getElementById("categoryOptions").style.display="none";
+document.getElementById("bundleDetails").style.display="none";
+
+document.getElementById("subjectDetailTitle").textContent =
+subject[0]+" Notes";
+
+document.getElementById("subjectDetailImage").src=subject[1];
+document.getElementById("subjectDetailImage").alt=subject[0]+" Notes Cover";
+
+document.getElementById("subjectDescription").textContent =
+"Class "+selectedClass+" "+selectedBoard+" "+subject[0]+" Complete Study Notes. Chapter-wise notes, important questions and revision material.";
+
+document.getElementById("subjectDetails").style.display="block";
+
+document.getElementById("subjectDetails").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+function backToSubjects(){
+
+document.getElementById("subjectDetails").style.display="none";
+document.getElementById("subjectList").style.display="block";
+
+document.getElementById("subjectList").scrollIntoView({
+behavior:"smooth"
+});
+
 }
 
 function goBack(page){
@@ -532,8 +634,10 @@ document.getElementById("categoryPage").classList.remove("hidden");
 
 function backToCategories(){
 document.getElementById("notesStore").style.display="none";
-document.getElementById("categoryPage").classList.remove("hidden");
 document.getElementById("subjectList").style.display="none";
+document.getElementById("subjectDetails").style.display="none";
+document.getElementById("bundleDetails").style.display="none";
+document.getElementById("categoryPage").classList.remove("hidden");
 }
 
 </script>
