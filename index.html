@@ -308,9 +308,8 @@ color:#64748b;
       </ul>
 
       <h3 style="margin-top:25px;">📄 Sample PDF Preview</h3>
-      <div class="sample-placeholder">
-        <p>Sample Preview will be uploaded soon.</p>
-        <p style="margin-top:8px;">यहाँ इस Subject का Sample PDF दिखेगा।</p>
+      <div id="subjectSamplePreview" class="sample-placeholder">
+  <p>Sample PDF Preview</p>
       </div>
     </div>
 
@@ -601,11 +600,46 @@ document.getElementById("subjectDetailImage").alt=subject[0]+" Notes Cover";
 document.getElementById("subjectDescription").textContent =
 "Class "+selectedClass+" "+selectedBoard+" "+subject[0]+" Complete Study Notes. Chapter-wise notes, important questions and revision material.";
 
+const sampleFiles = {
+"Science":"Sample_Class10_CBSE_Science.pdf",
+"Mathematics":"Sample_Class10_CBSE_Mathematics.pdf",
+"Social Science":"Sample_Class10_CBSE_Social_Science.pdf",
+"English":"Sample_Class10_CBSE_English.pdf",
+"Hindi":"Sample_Class10_CBSE_Hindi.pdf"
+};
+
+const preview = document.getElementById("subjectSamplePreview");
+
+if(selectedClass==="10th" && selectedBoard==="CBSE" && sampleFiles[subject[0]]){
+
+const file = sampleFiles[subject[0]];
+
+preview.innerHTML = `
+  <h4 style="margin-bottom:12px;">${subject[0]} Sample PDF</h4>
+  <iframe
+    src="${file}"
+    style="width:100%;height:500px;border:1px solid #dce4f1;border-radius:8px;background:white;"
+    title="${subject[0]} Sample PDF">
+  </iframe>
+  <p style="margin-top:12px;">
+    <a href="${file}" target="_blank" style="color:#12366e;font-weight:bold;">
+      Open Sample PDF
+    </a>
+  </p>
+`;
+
+}else{
+
+preview.innerHTML = "<p>Sample PDF will be added soon.</p>";
+
+}
+
 document.getElementById("subjectDetails").style.display="block";
 
 document.getElementById("subjectDetails").scrollIntoView({
 behavior:"smooth"
 });
+
 }
 
 function backToSubjects(){
