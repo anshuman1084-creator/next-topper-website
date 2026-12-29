@@ -585,6 +585,7 @@ document.getElementById("subjectList").scrollIntoView({behavior:"smooth"});
 
 
 
+
 function showSubjectDetails(subject){
 
 selectedSubject=subject;
@@ -604,6 +605,8 @@ document.getElementById("subjectDescription").textContent =
 
 const sampleFiles = {
 
+"10th":{
+
 "CBSE":{
 "Science":"Sample_Class10_CBSE_Science.pdf.png",
 "Mathematics":"Sample_Class10_CBSE_Mathematics.pdf.png",
@@ -620,13 +623,48 @@ const sampleFiles = {
 "Hindi":"Sample_Class10_UP_Hindi.pdf.png"
 }
 
+},
+
+"12th":{
+
+"CBSE":{
+"Physics":"Sample_Class12_CBSE_Physics.pdf.png",
+"Chemistry":"Sample_Class12_CBSE_Chemistry.pdf.png",
+"Mathematics":"Sample_Class12_CBSE_Mathematics.pdf.png",
+"Biology":"Sample_Class12_CBSE_Biology.pdf.png",
+"English":"Sample_Class12_CBSE_English.pdf.png",
+"Hindi":"Sample_Class12_CBSE_Hindi.pdf.png",
+"Physical Education":"Sample_Class12_CBSE_Physical_Education.pdf.png",
+"Business Studies":"Sample_Class12_CBSE_Business_Studies.pdf.png",
+"Accountancy":"Sample_Class12_CBSE_Accountancy.pdf.png",
+"Economics":"Sample_Class12_CBSE_Economics.pdf.png"
+},
+
+"UP Board":{
+"Physics":"Sample_Class12_UP_Physics.pdf.png",
+"Chemistry":"Sample_Class12_UP_Chemistry.pdf.png",
+"Mathematics":"Sample_Class12_UP_Mathematics.pdf.png",
+"Biology":"Sample_Class12_UP_Biology.pdf.png",
+"English":"Sample_Class12_UP_English.pdf.png",
+"Hindi":"Sample_Class12_UP_Hindi.pdf.png",
+"Physical Education":"Sample_Class12_UP_Physical_Education.pdf.png",
+"Business Studies":"Sample_Class12_UP_Business_Studies.pdf.png",
+"Accountancy":"Sample_Class12_UP_Accountancy.pdf.png",
+"Economics":"Sample_Class12_UP_Economics.pdf.png"
+}
+
+}
+
 };
 
 const preview = document.getElementById("subjectSamplePreview");
 
-if(selectedClass==="10th" && sampleFiles[selectedBoard] && sampleFiles[selectedBoard][subject[0]]){
+const file =
+sampleFiles[selectedClass] &&
+sampleFiles[selectedClass][selectedBoard] &&
+sampleFiles[selectedClass][selectedBoard][subject[0]];
 
-const file = sampleFiles[selectedBoard][subject[0]];
+if(file){
 
 preview.innerHTML = `
   <h4 style="margin-bottom:12px;">${subject[0]} Sample Page</h4>
@@ -656,6 +694,7 @@ behavior:"smooth"
 });
 
 }
+
 
 
 
