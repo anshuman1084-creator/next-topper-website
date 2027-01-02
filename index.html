@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -425,7 +426,65 @@ color:#12366e;
 
 </div>
 
+<!-- SUPABASE JAVASCRIPT LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+
+// ========================================
+// SUPABASE CONNECTION
+// ========================================
+
+const SUPABASE_URL = "https://smbfehrfkqdesejqfhet.supabase.co";
+
+// sb_publishable_ECiRrAPFchGYqKVIn60Wiw_Lz3IGoVp
+// Secret Key कभी भी यहाँ न डालें.
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+let supabaseClient = null;
+
+async function connectSupabase() {
+  try {
+
+    if (!window.supabase) {
+      console.error("Supabase library could not load.");
+      return;
+    }
+
+    if (
+      !SUPABASE_PUBLISHABLE_KEY ||
+      SUPABASE_PUBLISHABLE_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
+    ) {
+      console.warn("Supabase Publishable Key is not configured.");
+      return;
+    }
+
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const { data, error } = await supabaseClient
+      .from("public_products")
+      .select("id,title,class,board,subject,category,price");
+
+    if (error) {
+      throw error;
+    }
+
+    console.log("Supabase connected successfully.");
+    console.log("Available products:", data);
+
+  } catch (error) {
+    console.error("Supabase connection error:", error.message);
+  }
+}
+
+connectSupabase();
+
+// ========================================
+// EXISTING WEBSITE JAVASCRIPT
+// ========================================
 
 let selectedClass = "";
 let selectedBoard = "";
