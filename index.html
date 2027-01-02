@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,7 +30,6 @@ h2{margin-bottom:22px}
 footer{background:#0b1d42;color:white;text-align:center;padding:25px}
 #selection{min-height:280px}
 
-/* Subject Covers */
 .subject-grid{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
@@ -56,15 +54,8 @@ object-fit:contain;
 border-radius:8px;
 background:#eef2f8;
 }
-.subject-card h3{
-font-size:15px;
-margin-top:12px;
-}
-.subject-card p{
-font-size:14px;
-margin-top:7px;
-color:#64748b;
-}
+.subject-card h3{font-size:15px;margin-top:12px}
+.subject-card p{font-size:14px;margin-top:7px;color:#64748b}
 .subject-detail-card{
 max-width:650px;
 margin:25px auto;
@@ -73,11 +64,7 @@ padding:22px;
 border-radius:15px;
 box-shadow:0 3px 14px #00000012;
 }
-.subject-detail-image{
-position:relative;
-max-width:320px;
-margin:20px auto;
-}
+.subject-detail-image{position:relative;max-width:320px;margin:20px auto}
 .subject-detail-image img{
 width:100%;
 display:block;
@@ -96,11 +83,7 @@ font-weight:bold;
 font-size:13px;
 box-shadow:0 2px 8px #0004;
 }
-.subject-description{
-text-align:left;
-margin-top:25px;
-line-height:1.8;
-}
+.subject-description{text-align:left;margin-top:25px;line-height:1.8}
 .sample-placeholder{
 background:#f0f3f9;
 padding:22px;
@@ -109,8 +92,6 @@ margin-top:12px;
 text-align:center;
 color:#64748b;
 }
-
-/* CHECKOUT PAGE */
 .checkout-card{
 max-width:650px;
 margin:25px auto;
@@ -120,19 +101,9 @@ border-radius:15px;
 box-shadow:0 3px 14px #00000012;
 text-align:left;
 }
-.checkout-summary{
-background:#f0f3f9;
-padding:18px;
-border-radius:10px;
-margin-top:15px;
-}
+.checkout-summary{background:#f0f3f9;padding:18px;border-radius:10px;margin-top:15px}
 .checkout-section{margin-top:25px}
-.checkout-note{
-font-size:13px;
-color:#64748b;
-line-height:1.6;
-margin-top:8px;
-}
+.checkout-note{font-size:13px;color:#64748b;line-height:1.6;margin-top:8px}
 .checkout-input{
 width:100%;
 padding:14px;
@@ -147,10 +118,7 @@ grid-template-columns:repeat(2,minmax(0,1fr));
 gap:10px;
 margin-top:15px;
 }
-.payment-option{
-background:#eaf0ff;
-color:#12366e;
-}
+.payment-option{background:#eaf0ff;color:#12366e}
 @media(max-width:400px){
 .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
@@ -241,189 +209,120 @@ color:#12366e;
 <p>© 2026 NEXT TOPPER</p>
 </footer>
 
-<!-- NOTES STORE -->
-
 <div id="notesStore" style="display:none;padding:35px 6%;text-align:center;background:#f4f7fc;color:#14264b;">
 
 <h2>📚 NEXT TOPPER NOTES STORE</h2>
 <p id="storeInfo" style="margin:12px 0 25px;"></p>
 
-<!-- CATEGORY OPTIONS -->
-
 <div id="categoryOptions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;max-width:700px;margin:auto;">
 
-  <div style="background:white;padding:22px;border-radius:12px;">
-    <h3>All Subjects Bundle</h3>
-    <h2>₹299</h2>
-    <p>Complete Subject Notes</p>
-    <button onclick="showBundle()" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Bundle</button>
-  </div>
-
-  <div style="background:white;padding:22px;border-radius:12px;">
-    <h3>Individual Subject</h3>
-    <h2>₹90</h2>
-    <p>Choose Your Subject</p>
-    <button onclick="showSubjects()" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Subjects</button>
-  </div>
-
+<div style="background:white;padding:22px;border-radius:12px;">
+<h3>All Subjects Bundle</h3>
+<h2>₹299</h2>
+<p>Complete Subject Notes</p>
+<button onclick="showBundle()" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Bundle</button>
 </div>
 
-<!-- BUNDLE PRODUCT DETAILS -->
+<div style="background:white;padding:22px;border-radius:12px;">
+<h3>Individual Subject</h3>
+<h2>₹90</h2>
+<p>Choose Your Subject</p>
+<button onclick="showSubjects()" style="padding:12px;background:#12366e;color:white;border:0;border-radius:8px;margin-top:12px;">View Subjects</button>
+</div>
+
+</div>
 
 <div id="bundleDetails" style="display:none;max-width:650px;margin:25px auto;background:white;padding:22px;border-radius:15px;">
 
-  <h2 id="bundleTitle">All Subjects Notes Bundle</h2>
+<h2 id="bundleTitle">All Subjects Notes Bundle</h2>
 
-  <div style="position:relative;max-width:320px;margin:20px auto;">
-    <img
-      id="bundleThumbnail"
-      src=""
-      alt="NEXT TOPPER Locked Notes Bundle"
-      style="width:100%;display:block;border-radius:12px;border:2px solid #dce4f1;"
-    >
-
-    <div style="position:absolute;top:12px;right:12px;background:#26364f;color:white;padding:9px 14px;border-radius:7px;font-weight:bold;font-size:13px;box-shadow:0 2px 8px #0004;">
-      🔒 LOCKED
-    </div>
-  </div>
-
-  <h2 style="color:#12366e;">₹299</h2>
-
-  <button onclick="startPurchase('bundle')" style="padding:14px 35px;background:#12366e;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;">
-    BUY NOW
-  </button>
-
-  <div style="text-align:left;margin-top:30px;">
-    <h3>📚 Product Details</h3>
-    <p id="bundleDescription">Complete Subject Notes</p>
-    <ul>
-      <li>Subject-wise Notes</li>
-      <li>Chapter-wise Study Material</li>
-      <li>Revision Material</li>
-    </ul>
-
-    <h3>📄 Some Sample PDFs</h3>
-    <div id="samplePreviewGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px;"></div>
-  </div>
-
-  <button onclick="backToStoreOptions()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">
-    ← Back
-  </button>
-
+<div style="position:relative;max-width:320px;margin:20px auto;">
+<img id="bundleThumbnail" src="" alt="NEXT TOPPER Locked Notes Bundle" style="width:100%;display:block;border-radius:12px;border:2px solid #dce4f1;">
+<div style="position:absolute;top:12px;right:12px;background:#26364f;color:white;padding:9px 14px;border-radius:7px;font-weight:bold;font-size:13px;box-shadow:0 2px 8px #0004;">🔒 LOCKED</div>
 </div>
 
-<!-- SUBJECT LIST -->
+<h2 style="color:#12366e;">₹299</h2>
+<button onclick="startPurchase('bundle')" style="padding:14px 35px;background:#12366e;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;">BUY NOW</button>
+
+<div style="text-align:left;margin-top:30px;">
+<h3>📚 Product Details</h3>
+<p id="bundleDescription">Complete Subject Notes</p>
+<ul>
+<li>Subject-wise Notes</li>
+<li>Chapter-wise Study Material</li>
+<li>Revision Material</li>
+</ul>
+<h3>📄 Some Sample PDFs</h3>
+<div id="samplePreviewGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px;"></div>
+</div>
+
+<button onclick="backToStoreOptions()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">← Back</button>
+</div>
 
 <div id="subjectList" style="display:none;margin:25px auto;max-width:850px;">
-  <h3>Available Subjects</h3>
-  <div id="subjectGrid" class="subject-grid"></div>
+<h3>Available Subjects</h3>
+<div id="subjectGrid" class="subject-grid"></div>
 </div>
-
-<!-- CHECKOUT PAGE -->
 
 <div id="checkoutPage" style="display:none;">
-  <div class="checkout-card">
-
-    <h2>🛒 Checkout</h2>
-    <p class="checkout-note">Review your selected notes before proceeding.</p>
-
-    <div class="checkout-summary">
-      <h3 id="checkoutProduct">Selected Notes</h3>
-      <p id="checkoutClassBoard" style="margin-top:10px;color:#64748b;"></p>
-      <h2 id="checkoutPrice" style="color:#12366e;margin-top:15px;">₹0</h2>
-    </div>
-
-    <div class="checkout-section">
-      <h3>📱 Mobile Verification</h3>
-      <p class="checkout-note">
-        यह demo interface है। अभी कोई mobile number collect या OTP send नहीं किया जाएगा।
-      </p>
-
-      <input
-        type="tel"
-        class="checkout-input"
-        placeholder="Mobile number"
-        disabled
-      >
-
-      <button
-        type="button"
-        disabled
-        style="width:100%;margin-top:12px;background:#e4eaf5;color:#17345f;">
-        VERIFY OTP (COMING SOON)
-      </button>
-    </div>
-
-    <div class="checkout-section">
-      <h3>💳 Payment Options</h3>
-      <p class="checkout-note">
-        Payment gateway अभी connect नहीं है। ये options फिलहाल demo हैं।
-      </p>
-
-      <div class="payment-grid">
-        <button class="payment-option" disabled>UPI</button>
-        <button class="payment-option" disabled>Google Pay</button>
-        <button class="payment-option" disabled>PhonePe</button>
-        <button class="payment-option" disabled>Paytm</button>
-      </div>
-    </div>
-
-    <p class="checkout-note" style="margin-top:22px;">
-      अभी कोई order, payment या PDF download process नहीं होगा।
-    </p>
-
-    <button onclick="backFromCheckout()" class="back" style="margin-top:20px;">
-      ← Back to Notes
-    </button>
-
-  </div>
+<div class="checkout-card">
+<h2>🛒 Checkout</h2>
+<p class="checkout-note">Review your selected notes before proceeding.</p>
+<div class="checkout-summary">
+<h3 id="checkoutProduct">Selected Notes</h3>
+<p id="checkoutClassBoard" style="margin-top:10px;color:#64748b;"></p>
+<h2 id="checkoutPrice" style="color:#12366e;margin-top:15px;">₹0</h2>
 </div>
 
-<!-- INDIVIDUAL SUBJECT DETAILS -->
+<div class="checkout-section">
+<h3>📱 Mobile Verification</h3>
+<p class="checkout-note">यह demo interface है। अभी कोई mobile number collect या OTP send नहीं किया जाएगा।</p>
+<input type="tel" class="checkout-input" placeholder="Mobile number" disabled>
+<button type="button" disabled style="width:100%;margin-top:12px;background:#e4eaf5;color:#17345f;">VERIFY OTP (COMING SOON)</button>
+</div>
+
+<div class="checkout-section">
+<h3>💳 Payment Options</h3>
+<p class="checkout-note">Payment gateway अभी connect नहीं है। ये options फिलहाल demo हैं।</p>
+<div class="payment-grid">
+<button class="payment-option" disabled>UPI</button>
+<button class="payment-option" disabled>Google Pay</button>
+<button class="payment-option" disabled>PhonePe</button>
+<button class="payment-option" disabled>Paytm</button>
+</div>
+</div>
+
+<p class="checkout-note" style="margin-top:22px;">अभी कोई order, payment या PDF download process नहीं होगा।</p>
+<button onclick="backFromCheckout()" class="back" style="margin-top:20px;">← Back to Notes</button>
+</div>
+</div>
 
 <div id="subjectDetails" style="display:none;">
-  <div class="subject-detail-card">
-
-    <button class="back" onclick="backToSubjects()">← Back to Subjects</button>
-
-    <h2 id="subjectDetailTitle">Subject Notes</h2>
-
-    <div class="subject-detail-image">
-      <img id="subjectDetailImage" src="" alt="Subject Notes Cover">
-      <div class="locked-label">🔒 LOCKED</div>
-    </div>
-
-    <h2 style="color:#12366e;">₹90</h2>
-
-    <button onclick="startPurchase('subject')" style="padding:14px 35px;background:#12366e;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;">
-      BUY NOW
-    </button>
-
-    <div class="subject-description">
-      <h3>📚 Product Details</h3>
-      <p id="subjectDescription" style="margin:12px 0;">
-        Complete subject-wise study notes.
-      </p>
-      <ul style="padding-left:22px;">
-        <li>Chapter-wise Study Notes</li>
-        <li>Important Questions and Answers</li>
-        <li>Quick Revision Material</li>
-        <li>Exam Preparation Support</li>
-      </ul>
-
-      <h3 style="margin-top:25px;">📄 Sample PDF Preview</h3>
-      <div id="subjectSamplePreview" class="sample-placeholder">
-        <p>Sample PDF Preview</p>
-      </div>
-    </div>
-
-  </div>
+<div class="subject-detail-card">
+<button class="back" onclick="backToSubjects()">← Back to Subjects</button>
+<h2 id="subjectDetailTitle">Subject Notes</h2>
+<div class="subject-detail-image">
+<img id="subjectDetailImage" src="" alt="Subject Notes Cover">
+<div class="locked-label">🔒 LOCKED</div>
+</div>
+<h2 style="color:#12366e;">₹90</h2>
+<button onclick="startPurchase('subject')" style="padding:14px 35px;background:#12366e;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;">BUY NOW</button>
+<div class="subject-description">
+<h3>📚 Product Details</h3>
+<p id="subjectDescription" style="margin:12px 0;">Complete subject-wise study notes.</p>
+<ul style="padding-left:22px;">
+<li>Chapter-wise Study Notes</li>
+<li>Important Questions and Answers</li>
+<li>Quick Revision Material</li>
+<li>Exam Preparation Support</li>
+</ul>
+<h3 style="margin-top:25px;">📄 Sample PDF Preview</h3>
+<div id="subjectSamplePreview" class="sample-placeholder"><p>Sample PDF Preview</p></div>
+</div>
+</div>
 </div>
 
-<button onclick="backToCategories()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">
-  ← Back to Categories
-</button>
-
+<button onclick="backToCategories()" style="padding:12px 20px;background:#e4eaf5;border:0;border-radius:8px;margin-top:25px;">← Back to Categories</button>
 </div>
 
 <!-- SUPABASE JAVASCRIPT LIBRARY -->
@@ -437,24 +336,20 @@ color:#12366e;
 
 const SUPABASE_URL = "https://smbfehrfkqdesejqfhet.supabase.co";
 
-// sb_publishable_ECiRrAPFchGYqKVIn60Wiw_Lz3IGoVp
+// Publishable Key: public browser key
 // Secret Key कभी भी यहाँ न डालें.
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ECiRrAPFchGYqKVIn60Wiw_Lz3IGoVp";
 
 let supabaseClient = null;
 
 async function connectSupabase() {
   try {
-
     if (!window.supabase) {
       console.error("Supabase library could not load.");
       return;
     }
 
-    if (
-      !SUPABASE_PUBLISHABLE_KEY ||
-      SUPABASE_PUBLISHABLE_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
-    ) {
+    if (!SUPABASE_PUBLISHABLE_KEY) {
       console.warn("Supabase Publishable Key is not configured.");
       return;
     }
@@ -468,9 +363,7 @@ async function connectSupabase() {
       .from("public_products")
       .select("id,title,class,board,subject,category,price");
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     console.log("Supabase connected successfully.");
     console.log("Available products:", data);
@@ -536,7 +429,6 @@ const subjectData = {
 ["Economics","30_Economics_UP_Board.jpg"]
 ]
 }
-
 };
 
 function hidePages(){
@@ -568,191 +460,124 @@ document.getElementById("categoryPage").classList.remove("hidden");
 }
 
 function chooseCategory(value){
+hidePages();
+document.getElementById("notesStore").style.display="block";
+document.getElementById("storeInfo").textContent="Class "+selectedClass+" | "+selectedBoard+" | "+value;
 
-  hidePages();
+document.getElementById("categoryOptions").style.display="none";
+document.getElementById("bundleDetails").style.display="none";
+document.getElementById("subjectList").style.display="none";
+document.getElementById("subjectDetails").style.display="none";
+document.getElementById("checkoutPage").style.display="none";
 
-  document.getElementById("notesStore").style.display="block";
-
-  document.getElementById("storeInfo").textContent =
-    "Class "+selectedClass+" | "+selectedBoard+" | "+value;
-
-  document.getElementById("categoryOptions").style.display="none";
-  document.getElementById("bundleDetails").style.display="none";
-  document.getElementById("subjectList").style.display="none";
-  document.getElementById("subjectDetails").style.display="none";
-  document.getElementById("checkoutPage").style.display="none";
-
-  if(value === "All Subjects"){
-    document.getElementById("categoryOptions").style.display="grid";
-  }
-
-  if(value === "Per Subject"){
-    showSubjects();
-  }
-
-  document.getElementById("notesStore").scrollIntoView({
-    behavior:"smooth"
-  });
+if(value === "All Subjects"){
+document.getElementById("categoryOptions").style.display="grid";
+}
+if(value === "Per Subject"){
+showSubjects();
+}
+document.getElementById("notesStore").scrollIntoView({behavior:"smooth"});
 }
 
 function showBundle(){
+purchaseType = "bundle";
 
-  purchaseType = "bundle";
+const thumbnailFiles = {
+"10th": {
+"CBSE": "Bundle_Class10_CBSE.png",
+"UP Board": "Bundle_Class10_UP.png"
+},
+"12th": {
+"CBSE": "Bundle_Class12_CBSE.png",
+"UP Board": "Bundle_Class12_UP.png"
+}
+};
 
-  const thumbnailFiles = {
-    "10th": {
-      "CBSE": "Bundle_Class10_CBSE.png",
-      "UP Board": "Bundle_Class10_UP.png"
-    },
-    "12th": {
-      "CBSE": "Bundle_Class12_CBSE.png",
-      "UP Board": "Bundle_Class12_UP.png"
-    }
-  };
+document.getElementById("categoryOptions").style.display="none";
+document.getElementById("subjectList").style.display="none";
+document.getElementById("subjectDetails").style.display="none";
+document.getElementById("checkoutPage").style.display="none";
+document.getElementById("bundleDetails").style.display="block";
 
-  document.getElementById("categoryOptions").style.display="none";
-  document.getElementById("subjectList").style.display="none";
-  document.getElementById("subjectDetails").style.display="none";
-  document.getElementById("checkoutPage").style.display="none";
-  document.getElementById("bundleDetails").style.display="block";
+document.getElementById("bundleTitle").textContent="Class "+selectedClass+" "+selectedBoard+" All Subjects Bundle";
+document.getElementById("bundleDescription").textContent="Complete Notes for Class "+selectedClass+" "+selectedBoard;
 
-  document.getElementById("bundleTitle").textContent =
-    "Class "+selectedClass+" "+selectedBoard+" All Subjects Bundle";
-
-  document.getElementById("bundleDescription").textContent =
-    "Complete Notes for Class "+selectedClass+" "+selectedBoard;
-
-  showSampleImages();
-
-  document.getElementById("bundleThumbnail").src =
-    thumbnailFiles[selectedClass][selectedBoard];
-
-  document.getElementById("bundleDetails").scrollIntoView({
-    behavior:"smooth"
-  });
+showSampleImages();
+document.getElementById("bundleThumbnail").src=thumbnailFiles[selectedClass][selectedBoard];
+document.getElementById("bundleDetails").scrollIntoView({behavior:"smooth"});
 }
 
 function showSampleImages(){
+const sampleFiles = {
+"10th": {
+"CBSE": ["Sample_Class10_CBSE_1.pdf.png","Sample_Class10_CBSE_2.pdf.png","Sample_Class10_CBSE_3.pdf.png"],
+"UP Board": ["Sample_Class10_UP_1.pdf.png","Sample_Class10_UP_2.pdf.png","Sample_Class10_UP_3.pdf.png"]
+},
+"12th": {
+"CBSE": ["Sample_Class12_CBSE_1.pdf.png","Sample_Class12_CBSE_2.pdf.png","Sample_Class12_CBSE_3.pdf.png"],
+"UP Board": ["Sample_Class12_UP_1.pdf.png","Sample_Class12_UP_2.pdf.png","Sample_Class12_UP_3.pdf.png"]
+}
+};
 
-  const sampleFiles = {
-    "10th": {
-      "CBSE": [
-        "Sample_Class10_CBSE_1.pdf.png",
-        "Sample_Class10_CBSE_2.pdf.png",
-        "Sample_Class10_CBSE_3.pdf.png"
-      ],
-      "UP Board": [
-        "Sample_Class10_UP_1.pdf.png",
-        "Sample_Class10_UP_2.pdf.png",
-        "Sample_Class10_UP_3.pdf.png"
-      ]
-    },
-    "12th": {
-      "CBSE": [
-        "Sample_Class12_CBSE_1.pdf.png",
-        "Sample_Class12_CBSE_2.pdf.png",
-        "Sample_Class12_CBSE_3.pdf.png"
-      ],
-      "UP Board": [
-        "Sample_Class12_UP_1.pdf.png",
-        "Sample_Class12_UP_2.pdf.png",
-        "Sample_Class12_UP_3.pdf.png"
-      ]
-    }
-  };
+const grid = document.getElementById("samplePreviewGrid");
+grid.innerHTML = "";
+const files = sampleFiles[selectedClass][selectedBoard];
 
-  const grid = document.getElementById("samplePreviewGrid");
-  grid.innerHTML = "";
-
-  const files = sampleFiles[selectedClass][selectedBoard];
-
-  files.forEach(function(file, index){
-
-    const card = document.createElement("div");
-    card.style.cssText =
-      "background:#f0f3f9;padding:12px;border-radius:10px;";
-
-    const heading = document.createElement("h4");
-    heading.textContent = "Sample " + (index + 1);
-
-    const img = document.createElement("img");
-    img.src = file;
-    img.alt = "Sample " + (index + 1);
-    img.style.cssText = "width:100%;border-radius:8px;margin-top:10px;";
-
-    img.onerror = function(){
-      this.alt = "Image not found: " + file;
-    };
-
-    card.appendChild(heading);
-    card.appendChild(img);
-    grid.appendChild(card);
-
-  });
+files.forEach(function(file, index){
+const card = document.createElement("div");
+card.style.cssText="background:#f0f3f9;padding:12px;border-radius:10px;";
+const heading = document.createElement("h4");
+heading.textContent="Sample "+(index+1);
+const img = document.createElement("img");
+img.src=file;
+img.alt="Sample "+(index+1);
+img.style.cssText="width:100%;border-radius:8px;margin-top:10px;";
+img.onerror=function(){this.alt="Image not found: "+file;};
+card.appendChild(heading);
+card.appendChild(img);
+grid.appendChild(card);
+});
 }
 
 function backToStoreOptions(){
-
-  document.getElementById("bundleDetails").style.display="none";
-  document.getElementById("checkoutPage").style.display="none";
-  document.getElementById("categoryOptions").style.display="grid";
-
+document.getElementById("bundleDetails").style.display="none";
+document.getElementById("checkoutPage").style.display="none";
+document.getElementById("categoryOptions").style.display="grid";
 }
 
 function startPurchase(type){
+purchaseType=type;
 
-  purchaseType = type;
+document.getElementById("categoryOptions").style.display="none";
+document.getElementById("bundleDetails").style.display="none";
+document.getElementById("subjectList").style.display="none";
+document.getElementById("subjectDetails").style.display="none";
 
-  document.getElementById("categoryOptions").style.display="none";
-  document.getElementById("bundleDetails").style.display="none";
-  document.getElementById("subjectList").style.display="none";
-  document.getElementById("subjectDetails").style.display="none";
+if(purchaseType==="bundle"){
+document.getElementById("checkoutProduct").textContent="All Subjects Notes Bundle";
+document.getElementById("checkoutPrice").textContent="₹299";
+}else if(purchaseType==="subject" && selectedSubject){
+document.getElementById("checkoutProduct").textContent=selectedSubject[0]+" Notes";
+document.getElementById("checkoutPrice").textContent="₹90";
+}else{return;}
 
-  if(purchaseType === "bundle"){
-
-    document.getElementById("checkoutProduct").textContent =
-      "All Subjects Notes Bundle";
-
-    document.getElementById("checkoutPrice").textContent = "₹299";
-
-  }else if(purchaseType === "subject" && selectedSubject){
-
-    document.getElementById("checkoutProduct").textContent =
-      selectedSubject[0] + " Notes";
-
-    document.getElementById("checkoutPrice").textContent = "₹90";
-
-  }else{
-    return;
-  }
-
-  document.getElementById("checkoutClassBoard").textContent =
-    "Class "+selectedClass+" | "+selectedBoard;
-
-  document.getElementById("checkoutPage").style.display="block";
-
-  document.getElementById("checkoutPage").scrollIntoView({
-    behavior:"smooth"
-  });
-
+document.getElementById("checkoutClassBoard").textContent="Class "+selectedClass+" | "+selectedBoard;
+document.getElementById("checkoutPage").style.display="block";
+document.getElementById("checkoutPage").scrollIntoView({behavior:"smooth"});
 }
 
 function backFromCheckout(){
-
-  document.getElementById("checkoutPage").style.display="none";
-
-  if(purchaseType === "bundle"){
-    document.getElementById("bundleDetails").style.display="block";
-    document.getElementById("bundleDetails").scrollIntoView({behavior:"smooth"});
-  }else{
-    document.getElementById("subjectDetails").style.display="block";
-    document.getElementById("subjectDetails").scrollIntoView({behavior:"smooth"});
-  }
-
+document.getElementById("checkoutPage").style.display="none";
+if(purchaseType==="bundle"){
+document.getElementById("bundleDetails").style.display="block";
+document.getElementById("bundleDetails").scrollIntoView({behavior:"smooth"});
+}else{
+document.getElementById("subjectDetails").style.display="block";
+document.getElementById("subjectDetails").scrollIntoView({behavior:"smooth"});
+}
 }
 
 function showSubjects(){
-
 const subjects=subjectData[selectedClass]?.[selectedBoard] || [];
 const grid=document.getElementById("subjectGrid");
 
@@ -764,7 +589,6 @@ document.getElementById("checkoutPage").style.display="none";
 grid.innerHTML="";
 
 subjects.forEach(function(subject){
-
 const card=document.createElement("div");
 card.className="subject-card";
 
@@ -778,7 +602,6 @@ this.style.display="none";
 
 const title=document.createElement("h3");
 title.textContent=subject[0];
-
 const price=document.createElement("p");
 price.textContent="₹90";
 
@@ -786,12 +609,8 @@ card.appendChild(img);
 card.appendChild(title);
 card.appendChild(price);
 
-card.onclick=function(){
-showSubjectDetails(subject);
-};
-
+card.onclick=function(){showSubjectDetails(subject);};
 grid.appendChild(card);
-
 });
 
 document.getElementById("subjectList").style.display="block";
@@ -799,7 +618,6 @@ document.getElementById("subjectList").scrollIntoView({behavior:"smooth"});
 }
 
 function showSubjectDetails(subject){
-
 selectedSubject=subject;
 
 document.getElementById("subjectList").style.display="none";
@@ -807,19 +625,14 @@ document.getElementById("categoryOptions").style.display="none";
 document.getElementById("bundleDetails").style.display="none";
 document.getElementById("checkoutPage").style.display="none";
 
-document.getElementById("subjectDetailTitle").textContent =
-subject[0]+" Notes";
-
+document.getElementById("subjectDetailTitle").textContent=subject[0]+" Notes";
 document.getElementById("subjectDetailImage").src=subject[1];
 document.getElementById("subjectDetailImage").alt=subject[0]+" Notes Cover";
 
-document.getElementById("subjectDescription").textContent =
-"Class "+selectedClass+" "+selectedBoard+" "+subject[0]+" Complete Study Notes. Chapter-wise notes, important questions and revision material.";
+document.getElementById("subjectDescription").textContent="Class "+selectedClass+" "+selectedBoard+" "+subject[0]+" Complete Study Notes. Chapter-wise notes, important questions and revision material.";
 
 const sampleFiles = {
-
 "10th":{
-
 "CBSE":{
 "Science":"Sample_Class10_CBSE_Science. pdf.png",
 "Mathematics":"Sample_Class10_CBSE_Mathematics.pdf.png",
@@ -827,7 +640,6 @@ const sampleFiles = {
 "English":"Sample_Class10_CBSE_English.pdf.png",
 "Hindi":"Sample_Class10_CBSE_Hindi.pdf.png"
 },
-
 "UP Board":{
 "Science":"Sample_Class10_UP_Science.pdf.png",
 "Mathematics":"Sample_Class10_UP_Mathematics.pdf.png",
@@ -835,11 +647,8 @@ const sampleFiles = {
 "English":"Sample_Class10_UP_English.pdf.png",
 "Hindi":"Sample_Class10_UP_Hindi.pdf.png"
 }
-
 },
-
 "12th":{
-
 "CBSE":{
 "Physics":"Sample_Class12_CBSE_Physics.pdf.png",
 "Chemistry":"Sample_Class12_CBSE_Chemistry.pdf.png",
@@ -852,7 +661,6 @@ const sampleFiles = {
 "Accountancy":"Sample_Class12_CBSE_Accountancy.pdf.png",
 "Economics":"Sample_Class12_CBSE_Economics.pdf.png"
 },
-
 "UP Board":{
 "Physics":"Sample_Class12_UP_Physics.pdf.png",
 "Chemistry":"Sample_Class12_UP_Chemistry.pdf.png",
@@ -865,72 +673,41 @@ const sampleFiles = {
 "Accountancy":"Sample_Class12_UP_Accountancy.pdf.png",
 "Economics":"Sample_Class12_UP_Economics.pdf.png"
 }
-
 }
-
 };
 
-const preview = document.getElementById("subjectSamplePreview");
-
-const file =
-sampleFiles[selectedClass] &&
+const preview=document.getElementById("subjectSamplePreview");
+const file=sampleFiles[selectedClass] &&
 sampleFiles[selectedClass][selectedBoard] &&
 sampleFiles[selectedClass][selectedBoard][subject[0]];
 
 if(file){
-
-preview.innerHTML = `
-  <h4 style="margin-bottom:12px;">${subject[0]} Sample Page</h4>
-
-  <img
-    src="${file}"
-    alt="${subject[0]} Sample Page"
-    style="width:100%;height:auto;border:1px solid #dce4f1;border-radius:8px;background:white;">
-
-  <p style="margin-top:12px;">
-    <a href="${file}" target="_blank" style="color:#12366e;font-weight:bold;">
-      Open Sample Image
-    </a>
-  </p>
-`;
-
+preview.innerHTML=`
+<h4 style="margin-bottom:12px;">${subject[0]} Sample Page</h4>
+<img src="${file}" alt="${subject[0]} Sample Page" style="width:100%;height:auto;border:1px solid #dce4f1;border-radius:8px;background:white;">
+<p style="margin-top:12px;">
+<a href="${file}" target="_blank" style="color:#12366e;font-weight:bold;">Open Sample Image</a>
+</p>`;
 }else{
-
-preview.innerHTML = "<p>Sample image will be added soon.</p>";
-
+preview.innerHTML="<p>Sample image will be added soon.</p>";
 }
 
 document.getElementById("subjectDetails").style.display="block";
-
-document.getElementById("subjectDetails").scrollIntoView({
-behavior:"smooth"
-});
-
+document.getElementById("subjectDetails").scrollIntoView({behavior:"smooth"});
 }
 
 function backToSubjects(){
-
 document.getElementById("subjectDetails").style.display="none";
 document.getElementById("checkoutPage").style.display="none";
 document.getElementById("subjectList").style.display="block";
-
-document.getElementById("subjectList").scrollIntoView({
-behavior:"smooth"
-});
-
+document.getElementById("subjectList").scrollIntoView({behavior:"smooth"});
 }
 
 function goBack(page){
 hidePages();
-
-if(page==="class")
-document.getElementById("classPage").classList.remove("hidden");
-
-if(page==="board")
-document.getElementById("boardPage").classList.remove("hidden");
-
-if(page==="category")
-document.getElementById("categoryPage").classList.remove("hidden");
+if(page==="class") document.getElementById("classPage").classList.remove("hidden");
+if(page==="board") document.getElementById("boardPage").classList.remove("hidden");
+if(page==="category") document.getElementById("categoryPage").classList.remove("hidden");
 }
 
 function backToCategories(){
@@ -943,7 +720,7 @@ document.getElementById("categoryPage").classList.remove("hidden");
 }
 
 </script>
-
 </body>
 </html>
+
 
